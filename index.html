@@ -170,6 +170,7 @@ const LIST = [
   ['Мандарини',3,'кг',null,400,'mandarin'],
   ['Мазік 500 г',2,'шт',91,null,'mayo'],
   ['Шашлик',6.5,'кг',280,null,'shashlik'],
+  ['Напої',null,'',null,2500,'drinks'],
 ];
 /* ========================================================== */
 
@@ -350,14 +351,14 @@ cheese:`<path d="M10 116L128 46Q188 62 192 116Z" fill="#FFE27A"/><path d="M10 11
 mandarin:`<ellipse cx="76" cy="112" rx="66" ry="60" fill="#E8620A"/><ellipse cx="74" cy="107" rx="62" ry="55" fill="#FF8A1F"/><ellipse cx="52" cy="84" rx="20" ry="11" fill="#FFB866" transform="rotate(-32 52 84)"/><path d="M76 56C78 22 112 10 140 16C134 44 108 60 76 56Z" fill="#1E8A5F"/><path d="M78 55Q104 34 130 22" stroke="#0E5B4B" stroke-width="3" fill="none"/><circle cx="146" cy="136" r="44" fill="#FF7A12"/><circle cx="146" cy="136" r="38" fill="#FFE9CF"/>${[...Array(9)].map((_,i)=>`<path d="M146 132L137 105Q146 98 155 105Z" fill="#FF9A2E" transform="rotate(${i*40} 146 136)"/>`).join('')}`,
 mayo:`<path d="M84 2h32v18H84z" fill="#1E5BC6"/><path d="M90 18h20v14H90z" fill="#CFD5F2"/><path d="M52 32Q100 22 148 32L160 182Q100 200 40 182Z" fill="#F4F6FF"/><path d="M52 32Q60 110 40 182Q52 186 62 188Q74 110 66 30Z" fill="#D5DAF3"/><path d="M47 88Q100 78 153 88L158 152Q100 164 42 152Z" fill="#FFD25E"/><ellipse cx="100" cy="122" rx="32" ry="25" fill="#fff"/><circle cx="103" cy="121" r="13" fill="#FF9A2E"/><path d="M52 40Q100 31 148 40" stroke="#C3C9EA" stroke-width="3" fill="none"/>`,
 shashlik:`<g transform="rotate(-32 100 100)"><path d="M-26 100H226" stroke="#B9BEDC" stroke-width="7"/><circle cx="-32" cy="100" r="13" fill="none" stroke="#B9BEDC" stroke-width="7"/><path d="M222 94L244 100L222 106Z" fill="#B9BEDC"/>${[[4,'#7A2E10','#A8481C'],[78,'#6B270D','#9A4018'],[146,'#7A2E10','#A8481C']].map(([x,a,b])=>`<rect x="${x}" y="66" width="50" height="70" rx="15" fill="${a}"/><rect x="${x}" y="62" width="50" height="62" rx="15" fill="${b}"/><path d="M${x+12} 74l26 38M${x+30} 70l12 20" stroke="#4A1905" stroke-width="5" stroke-linecap="round"/>`).join('')}<rect x="56" y="64" width="10" height="70" rx="5" fill="#F3E3F7"/><rect x="66" y="68" width="10" height="62" rx="5" fill="#C98BD0"/><rect x="130" y="66" width="14" height="66" rx="6" fill="#E3262E"/></g>`,
-};
+drinks:`<path d="M34 48L60 20H112L132 48V186Q132 194 124 194H42Q34 194 34 186Z" fill="#FF9A2E"/><path d="M34 48L60 20H112L132 48Z" fill="#FFC46B"/><path d="M60 20V6H112V20Z" fill="#F4F6FF"/><rect x="92" y="26" width="22" height="13" rx="4" fill="#1E8A5F"/><circle cx="83" cy="122" r="37" fill="#F4F6FF"/><circle cx="83" cy="122" r="30" fill="#FF7A12"/>${[0,60,120].map(a=>`<path d="M83 94V150" stroke="#FFE2AE" stroke-width="4" transform="rotate(${a} 83 122)"/>`).join('')}<path d="M46 60V180" stroke="#FFC46B" stroke-width="7" stroke-linecap="round"/><path d="M172 62L160 112" stroke="#D9264A" stroke-width="7" stroke-linecap="round"/><path d="M128 104H194L185 188Q184 194 178 194H144Q138 194 137 188Z" fill="#D8ECFF"/><path d="M131 124H191L184 184Q183 189 178 189H144Q139 189 138 184Z" fill="#6A2A12"/><rect x="146" y="118" width="16" height="16" rx="3" fill="#F4F6FF" opacity=".75" transform="rotate(14 154 126)"/><rect x="166" y="121" width="15" height="15" rx="3" fill="#F4F6FF" opacity=".75" transform="rotate(-12 173 128)"/>`};
 const money=n=>n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'\u00a0'),num=n=>String(n).replace('.',',');
 const whole=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const total=LIST.reduce((s,[,q,,p,a])=>s+(a??q*p),0),REST=BUDGET-total;
 $('sum').textContent=money(total);$('budget').textContent=money(BUDGET);$('rest').textContent=whole(REST);
 const rows=[],foods=[];
 LIST.forEach(([name,q,u,pr,all,art],i)=>{
-  const li=document.createElement('li');li.innerHTML=`<span>${name}</span><span>${money(all??q*pr)}</span><small>${num(q)} ${u}${pr?` × ${Number.isInteger(pr)?pr:money(pr)}`:', разом'}</small>`;$('lines').append(li);
+  const li=document.createElement('li');li.innerHTML=`<span>${name}</span><span>${money(all??q*pr)}</span><small>${q?num(q)+' '+u:''}${pr?` × ${Number.isInteger(pr)?pr:money(pr)}`:q?', разом':'разом'}</small>`;$('lines').append(li);
   const f=document.createElement('div');f.className='food';f.innerHTML=`<svg viewBox="0 0 200 200">${ART[art]}</svg>`;$('foods').append(f);
   li.addEventListener('pointerenter',()=>{f.classList.remove('hey');void f.offsetWidth;f.classList.add('hey')});
   rows.push(li);foods.push({el:f,d:.12+rnd(i+2)*.3,rot:(rnd(i+11)-.5)*24,side:i%2?1:-1})});
