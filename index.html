@@ -404,7 +404,7 @@ tick();setInterval(tick,1000);
 
 /* ---------- сайт гортається сам ---------- */
 // швидкість у висотах екрана за секунду для кожної частини
-const PACE=[['yard',.25],['room',.27],['table',.17],['night',.27]];
+const PACE=[['yard',.42],['room',.27],['table',.17],['night',.27]];
 let auto=false,ay=0,av=0;
 const bottom=()=>document.documentElement.scrollHeight-innerHeight;
 function label(){$('ride').textContent=auto?'Пауза':scrollY>=bottom()-4?'Спочатку':'Продовжити'}
@@ -460,7 +460,7 @@ let lw=0;function relayout(){layout();if(innerWidth!==lw){lw=innerWidth;hang();d
 relayout();document.fonts.ready.then(setTable);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(relayout,120)});
 requestAnimationFrame(frame);
-scrollTo(0,0);if(calm)label();else document.fonts.ready.then(()=>setTimeout(()=>{if(scrollY<4&&!auto)go()},1500));
+scrollTo(0,0);if(calm)label();else document.fonts.ready.then(()=>setTimeout(()=>{if(scrollY<4&&!auto)go()},1000));
 </script>
 </body>
 </html>
