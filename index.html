@@ -49,6 +49,15 @@ canvas{display:block}
 .bulb{position:absolute;width:15px;height:21px;margin:1px 0 0 -7px;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;background:var(--c);box-shadow:0 0 18px 5px color-mix(in srgb,var(--c) 60%,transparent);animation:blink 2.6s var(--d) infinite steps(1)}
 .bulb::before{content:"";position:absolute;left:4px;top:-5px;width:7px;height:7px;background:var(--night);border-radius:2px}
 @keyframes blink{0%,58%{filter:none}60%,96%{filter:brightness(.62);box-shadow:none}}
+.shot{position:absolute;transform-origin:50% 0;will-change:transform;border:0;padding:0;background:none;font:inherit;color:inherit;display:block}
+button.shot{cursor:zoom-in}
+.shot .peg{position:absolute;left:50%;top:-29px;width:16px;height:46px;margin-left:-8px;background:#F7D9A4;border-radius:4px;z-index:2;box-shadow:inset -5px 0 0 #DDB26D,0 3px 5px rgba(21,24,74,.3)}
+.shot .peg::after{content:"";position:absolute;left:-2px;right:-2px;top:16px;height:5px;background:#8A8FB8;border-radius:2px}
+.shot .card{display:block;background:#fff;padding:4.2% 4.2% 15%;box-shadow:0 26px 40px -14px rgba(105,38,0,.55),0 3px 6px rgba(105,38,0,.25)}
+.shot .pic{display:block;overflow:hidden;position:relative;background:var(--night)}
+.shot .pic img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
+.shot .pic .empty{position:absolute;inset:-8% 0;display:grid;place-content:center;text-align:center;color:var(--snow);font-weight:600;font-size:18px}
+.shot:focus-visible{outline:4px solid var(--night);outline-offset:8px}
 .branch{position:absolute;pointer-events:none;will-change:transform;z-index:0;overflow:visible}
 
 /* стіл */
@@ -86,7 +95,21 @@ canvas{display:block}
 .food.hey svg{animation:hey .6s}
 @keyframes hey{30%{transform:scale(1.18) rotate(-9deg)}65%{transform:scale(1.1) rotate(8deg)}}
 
-.ride{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top));right:14px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--snow);color:var(--night);font:600 16px var(--text);cursor:pointer;box-shadow:0 6px 18px rgba(21,24,74,.35)}
+.top{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:10px}
+.askrow{position:relative;z-index:2;text-align:center;margin-top:5vh}
+.ask{min-height:56px;padding:0 30px;border:0;border-radius:28px;background:var(--night);color:var(--snow);font:600 19px var(--text);cursor:pointer}
+.ask:focus-visible{outline:4px solid var(--snow);outline-offset:3px}
+[hidden]{display:none!important}
+#lock form{background:var(--snow);color:var(--night);border-radius:22px;padding:28px 26px 26px;width:min(420px,92vw);display:grid;gap:14px}
+#lock label{font-weight:600;font-size:19px}
+#lock input{font:400 20px var(--till);min-height:52px;padding:0 14px;border:2px solid var(--night);border-radius:12px;width:100%;background:#fff;color:var(--night)}
+#lock input:focus-visible{outline:3px solid var(--mandarin);outline-offset:2px}
+#lock .err{color:#B3230F;font-weight:500;min-height:1.45em}
+#lock .btns{display:flex;gap:10px}
+#lock .btns button{background:var(--night);color:var(--snow)}
+#lock .btns button[type=button]{background:#DDE0F2;color:var(--night)}
+#lock button:disabled{opacity:.6;cursor:wait}
+.ride{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--snow);color:var(--night);font:600 16px var(--text);cursor:pointer;box-shadow:0 6px 18px rgba(21,24,74,.35)}
 .ride:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 
 /* північ */
@@ -97,6 +120,14 @@ canvas{display:block}
 .night .say{position:absolute;left:0;right:0;bottom:12vh;text-align:center;pointer-events:none;padding:0 20px}
 .night h2{font-size:clamp(38px,6.4vw,104px)}
 .night .count{margin-top:22px;font-size:clamp(18px,1.9vw,27px);font-weight:500;font-variant-numeric:tabular-nums}
+
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;margin:0}
+dialog::backdrop{background:rgba(21,24,74,.93)}
+dialog[open]{display:grid;place-items:center}
+dialog img{max-width:94vw;max-height:84dvh;border:10px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog .ctl{position:fixed;bottom:2.5dvh;left:0;right:0;display:flex;gap:12px;justify-content:center}
+dialog button{font:600 17px var(--text);min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--snow);color:var(--night);cursor:pointer}
+dialog button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 
 @media (max-width:760px){
   .yard h1{font-size:18.4vw;top:10vh;white-space:normal}
@@ -123,11 +154,12 @@ canvas{display:block}
   </div>
 </header>
 
-<button class="ride" id="ride" type="button">Пауза</button>
+<div class="top"><button class="ride" id="ride" type="button">Пауза</button><button class="ride" type="button" id="fotobtn" data-ask>Фото</button></div>
 
 <main>
   <section class="room" id="room">
     <h2 id="fotky">Заходь!</h2>
+    <p class="askrow"><button class="ask" type="button" data-ask>Показати фото</button></p>
     <div id="ropes"></div>
   </section>
 
@@ -156,9 +188,13 @@ canvas{display:block}
   </section>
 </main>
 
+<dialog id="lock" aria-labelledby="locklabel"><form id="lockform"><label id="locklabel" for="pw">Пароль до фото</label><input id="pw" name="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required><p class="err" id="lockerr" role="alert"></p><div class="btns"><button type="submit" id="lockgo">Показати фото</button><button type="button" id="lockno">Скасувати</button></div></form></dialog>
+
+<dialog id="box" aria-label="Фото на весь екран"><img id="boximg" alt=""><div class="ctl"><button id="prev">Попереднє</button><button id="next">Наступне</button><button id="close">Закрити</button></div></dialog>
 
 <script>
 /* ======= ДАНІ: тут міняються покупки й бюджет ======= */
+let PHOTOS = []; // з'являються лише після пароля, лежать зашифровані в photos.enc
 const BUDGET = 9750;
 // назва, кількість, одиниця, ціна за одиницю, сума за все (якщо відома саме вона)
 const LIST = [
@@ -315,16 +351,39 @@ function drawFront(p,t,dt,vel){
   lastZ=z;
 }
 
-/* ---------- кімната ---------- */
+/* ---------- фотки ---------- */
 const shots=[],inner=[];
-function hang(){ // гірлянди в кімнаті
-  const box=$('ropes');box.textContent='';
+function lights(box){ // без пароля висять тільки гірлянди
   for(let row=0;row<2;row++){
     const el=document.createElement('div');el.className='rope';box.append(el);
     const sag=Math.min(110,W*.1),yAt=x=>10+4*sag*x*(1-x),nb=W<760?8:17;
     el.innerHTML=`<svg class="line" height="${sag+20}" viewBox="0 0 ${W} ${sag+20}" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 9Q${W/2} ${10+2*sag} ${W+10} 9" fill="none" stroke="#15184A" stroke-width="3"/></svg>`;
     for(let b=0;b<nb;b++){const x=(b+.5)/nb,s=document.createElement('span');s.className='bulb';s.style.cssText=`left:${x*100}%;top:${yAt(x)}px;--c:${LIGHTS[(b+row*2)%5]};--d:${-(b*.47+row).toFixed(2)}s`;el.append(s)}
     el.style.height=sag+30+'px'}
+}
+function hang(){
+  const box=$('ropes');box.textContent='';shots.length=inner.length=0;
+  if(!PHOTOS.length){lights(box);return}const items=PHOTOS;
+  const per=W>1000?3:W>620?2:1,base=per===3?Math.min(W*.265,400):per===2?W*.4:Math.min(W*.74,360);
+  for(let i=0,row=0;i<items.length;i+=per,row++){
+    const part=items.slice(i,i+per),el=document.createElement('div');el.className='rope';box.append(el);
+    const sag=per===1?34:Math.min(90,W*.055),yAt=x=>10+4*sag*x*(1-x);let max=0;
+    el.innerHTML=`<svg class="line" height="${sag+20}" viewBox="0 0 ${W} ${sag+20}" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 9Q${W/2} ${10+2*sag} ${W+10} 9" fill="none" stroke="#15184A" stroke-width="3"/></svg>`;
+    const nb=per===1?7:15;for(let b=0;b<nb;b++){const x=(b+.5)/nb,s=document.createElement('span');s.className='bulb';s.style.cssText=`left:${x*100}%;top:${yAt(x)}px;--c:${LIGHTS[(b+row)%5]};--d:${-(b*.47+row).toFixed(2)}s`;el.append(s)}
+    part.forEach((it,j)=>{
+      const n=i+j,r=clamp(it.r||.8,.72,1.4),wd=base*(per>1?clamp(.86+r*.16,.95,1.08):1);
+      const x=per===1?(row%2?.53:.47):(j+.5)/part.length*(part.length<per?.7:1)+(part.length<per?.15:0);
+      const s=document.createElement(it.src?'button':'div');s.className='shot';
+      s.style.cssText=`width:${wd}px;left:${x*W-wd/2}px;top:${yAt(x)}px`;
+      s.innerHTML=`<span class="peg"></span><span class="card"><span class="pic" style="aspect-ratio:${r}"></span></span>`;
+      const pic=s.querySelector('.pic');let q;
+      if(it.src){q=new Image;q.src=it.src;q.alt=it.alt||'Фото '+(n+1);q.loading='lazy';q.decoding='async';s.setAttribute('aria-label','Відкрити фото '+(n+1));s.onclick=()=>open(n)}
+            pic.append(q);el.append(s);
+      const o={el:s,a:0,v:0,k:16+rnd(n)*10,f:(rnd(n+5)>.5?1:-1)*(.6+rnd(n+3)*.6),rest:(rnd(n+20)-.5)*.07};shots.push(o);inner.push({el:q,box:pic});
+      s.addEventListener('pointerenter',e=>{o.v+=(e.offsetX<wd/2?-1:1)*.9});
+      max=Math.max(max,yAt(x)+wd*(.916/r+.19));
+    });
+    el.style.height=max+30+'px'}
 }
 function branch(x,y,len,flip,depth,seed){ // гілка ялинки
   const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('class','branch');s.setAttribute('viewBox','0 0 600 400');s.setAttribute('aria-hidden','true');
@@ -402,6 +461,13 @@ function tick(){const d=new Date(2027,0,1)-new Date();if(d<=0){$('count').textCo
   $('count').textContent=`До Нового року ${dd?`${dd} ${plural(dd,'день','дні','днів')} `:''}${z(Math.floor(s/3600)%24)} год ${z(Math.floor(s/60)%60)} хв ${z(s%60)} с`}
 tick();setInterval(tick,1000);
 
+/* ---------- фото на весь екран ---------- */
+let cur=0;const show=n=>{cur=(n+PHOTOS.length)%PHOTOS.length;$('boximg').src=PHOTOS[cur].src;$('boximg').alt=PHOTOS[cur].alt||'Фото '+(cur+1)};
+function open(n){show(n);$('box').showModal()}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('close').onclick=()=>$('box').close();
+$('box').addEventListener('click',e=>{if(e.target===$('box'))$('box').close()});
+$('box').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
 /* ---------- сайт гортається сам ---------- */
 // швидкість у висотах екрана за секунду для кожної частини
 const PACE=[['yard',.42],['room',.27],['table',.17],['night',.27]];
@@ -419,13 +485,35 @@ function drive(dt){
   if(ay>=end-.5)halt();
 }
 $('ride').addEventListener('click',()=>auto?halt():go());
-const own=e=>e.target===$('ride');
+const own=e=>e.target.closest?.('.top,.ask,dialog');
 addEventListener('wheel',halt,{passive:true});
 addEventListener('touchstart',e=>{if(!own(e))halt()},{passive:true});
 addEventListener('mousedown',e=>{if(!own(e))halt()});
 addEventListener('keydown',e=>{if(!own(e)&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))halt()});
 addEventListener('scroll',()=>{if(!auto)label()},{passive:true});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+/* ---------- фото під паролем ---------- */
+async function unlock(word){
+  const res=await fetch('photos.enc',{cache:'no-cache'});if(!res.ok)throw new Error('net');
+  const raw=new Uint8Array(await res.arrayBuffer()),enc=new TextEncoder();
+  const base=await crypto.subtle.importKey('raw',enc.encode(word.toLowerCase().replace(/[^a-z0-9]/g,'')),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:raw.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let plain;try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28))}catch{throw new Error('pw')}
+  return JSON.parse(new TextDecoder().decode(plain)).map(o=>({r:o.r,src:URL.createObjectURL(new Blob([Uint8Array.from(atob(o.b),c=>c.charCodeAt(0))],{type:'image/jpeg'}))}));
+}
+document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>{halt();$('lockerr').textContent='';$('lock').showModal();$('pw').focus()}));
+$('lockno').onclick=()=>$('lock').close();
+$('lockform').addEventListener('submit',async e=>{
+  e.preventDefault();const go_=$('lockgo');go_.disabled=true;go_.textContent='Відкриваю';$('lockerr').textContent='';
+  try{
+    PHOTOS=await unlock($('pw').value);$('pw').value='';$('lock').close();
+    document.querySelectorAll('[data-ask]').forEach(b=>b.hidden=true);$('fotky').textContent='Фотки';hang();decorate();
+    const first=$('room').getBoundingClientRect().top+scrollY;if(scrollY>first)scrollTo(0,first);
+    if(!calm)go();else $('room').scrollIntoView();
+  }catch(err){$('lockerr').textContent=err.message==='pw'?'Пароль не підійшов. Перевір, чи нічого не пропущено.':'Фото не завантажились. Перевір інтернет і спробуй ще раз.'}
+  go_.disabled=false;go_.textContent='Показати фото';
+});
 
 /* ---------- рух ---------- */
 let last=0,ly=scrollY,vel=0,countT=0,lastPrint=0;
@@ -460,7 +548,7 @@ let lw=0;function relayout(){layout();if(innerWidth!==lw){lw=innerWidth;hang();d
 relayout();document.fonts.ready.then(setTable);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(relayout,120)});
 requestAnimationFrame(frame);
-scrollTo(0,0);if(calm)label();else document.fonts.ready.then(()=>setTimeout(()=>{if(scrollY<4&&!auto)go()},1000));
+scrollTo(0,0);if(calm)label();else document.fonts.ready.then(()=>setTimeout(()=>{if(scrollY<4&&!auto&&!$('lock').open)go()},1000));
 </script>
 </body>
 </html>
